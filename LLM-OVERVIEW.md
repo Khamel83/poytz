@@ -1,54 +1,23 @@
-# LLM Overview — poytz
-*Updated: 2026-05-10 07:35 UTC | Tier: standard | Auto-updated: daily cron*
+# LLM-OVERVIEW — poytz
+> Current compressed briefing. Updated 2026-09-13. Agent behavior is defined in `AGENTS.md`. This derived file is not an independent authority.
 
-## What This Is
-**Personal cloud infrastructure on Cloudflare Workers.** Write once, run forever, $0/month.
+## What this repo is
+Poytz is a Cloudflare Workers-based personal cloud infrastructure, URL shortener/redirector, and OAuth authentication proxy. It routes public requests (e.g., `khamel.com/photos`) to internal homelab endpoints hosted behind Tailscale Funnel (`https://homelab.deer-panga.ts.net`).
 
-## Current State
-*Status: 🟢 active from local git history*
+## Machine & Host Ownership
+- **Deployment Platform:** Cloudflare Workers (project name: `khamel-redirector`, host configured as `poytz` in `homelab.yaml`).
+- **Destination Host:** Tailscale Funnel endpoint `https://homelab.deer-panga.ts.net`.
+- No additional multi-host topology information available in local configs.
 
-**Active work:**
-- a8503e0 chore: bootstrap LLM-OVERVIEW files 2026-05-10
-- 223fba2 fix: remove duplicate header rows from session index
-- bbd6076 docs: Add Poytz API troubleshooting fix
-- 5627e03 fix: redirect OAuth callback to root instead of admin
-- 1092bed fix: handle legacy routes for / root redirect
-- 72d1d4e fix: correct handleRootProxy URL handling
+## What is actually built
+- **Worker Router (`src/index.js`):** ESM default export implementing a Cloudflare Worker `fetch` handler. Handles root proxies, static routes, URL redirects, and API endpoints.
+- **Homelab Contract (`homelab.yaml`):** Standard `homelab.project/v1` schema contract defining lifecycle (`development`), monitoring (`standby`), unit (`poytz`), and evidence policy (`sanitized`).
+- **Configuration & Dependencies (`package.json`, `wrangler.toml`):** Managed via Wrangler devDependency (`^3.0.0`) with scripts for deploy (`wrangler deploy`), local dev (`wrangler dev`), and log tailing (`wrangler tail`).
+- **Archive Status (`830079b`, `ARCHIVED.md`):** Cloudflare Tunnel migration notes present alongside current worker source.
 
-**Known issues:**
-- No known issue found in recent commit subjects or local TODO/BLOCKERS docs.
-
-**Recent changes (7 days):**
-- `a8503e0 chore: bootstrap LLM-OVERVIEW files 2026-05-10`
-- `830079b Archive — replaced by khamel-tunnel Cloudflare Tunnel`
-
-## Architecture
-- Stack marker: Node/JavaScript
-- Top-level entry: `ARCHIVED.md`
-- Top-level entry: `docs/`
-- Top-level entry: `LLM-OVERVIEW.md`
-- Top-level entry: `OPERATIONS.md`
-- Top-level entry: `package-lock.json`
-- Top-level entry: `package.json`
-- Top-level entry: `README.md`
-- Top-level entry: `src/`
-
-## Key Commands
-- `npm run deploy  # wrangler deploy`
-- `npm run dev  # wrangler dev`
-- `npm run tail  # wrangler tail`
-- `git status --short`
-- `git log --oneline -5`
-
-## Dependencies
-- **Runs on:** Not declared in local repo evidence.
-- **Calls out to:** See repo docs and config files.
-- **Called by:** Not declared in local repo evidence.
-- **Env vars required:** No `.env.example` keys found.
-
-## Critical Rules
-- Preserve repo-local instructions in `AGENTS.md`, `CLAUDE.md`, or README when present.
-- Do not infer behavior from the repository name alone; verify against local docs and source.
-
-## Gotchas
-- Generated from local evidence only: git history, top-level structure, README/CLAUDE/AGENTS/docs, and env examples.
+## Canonical entry points
+- `src/index.js`: Main HTTP fetch handler and router.
+- `wrangler.toml`: Cloudflare Workers configuration file.
+- `package.json`: NPM scripts (`deploy`, `dev`, `tail`) and package metadata (`khamel-redirector`).
+- `README.md`: High-level user documentation and architecture description.
+- `homelab.yaml`: Homelab project contract definition.
