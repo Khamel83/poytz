@@ -1,11 +1,12 @@
 <!-- janitor:begin:branches -->
 ## Branch and Worktree Review
-Base: refs/remotes/origin/master @ 20bb6a69be2b63406e266318ed9c2988d3f9142a
+Base: refs/remotes/origin/master @ 208d9d5680e37ced2f07906539a9c3c57a0c0d8e
 Freshness: current
 
 | Branch | Class | Sources | Merged | Ahead/behind | Worktree | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
-| auto-wip/20260912-210907 | abandoned_auto_wip | local | yes | +0/-0 | unattached | subject: chore: add Homelab project contract |
-| janitor/docs-20bb6a69be2b63406e266318ed9c2988d3f9142a | active | origin/janitor/docs-20bb6a69be2b63406e266318ed9c2988d3f9142a | no | +1/-0 | unattached | subject: docs: reconcile repository context and TODOs; paths: CONTEXT.md, TODO.md |
-| master | stale | local, origin/master | yes | +0/-0 | clean | subject: chore: add Homelab project contract |
+| auto-wip/20260912-210907 | abandoned_auto_wip | local | yes | +0/-2 | unattached | subject: chore: add Homelab project contract |
+| auto-wip/20260914-100608 | abandoned_auto_wip | local | yes | +0/-2 | unattached | subject: chore: add Homelab project contract |
+| janitor/docs-20bb6a69be2b63406e266318ed9c2988d3f9142a | active | origin/janitor/docs-20bb6a69be2b63406e266318ed9c2988d3f9142a | yes | +0/-1 | unattached | subject: docs: reconcile repository context and TODOs |
+| master | stale | local, origin/master | yes | +0/-2 | clean | subject: chore: add Homelab project contract |
 <!-- janitor:end:branches -->
