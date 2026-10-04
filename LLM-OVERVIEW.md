@@ -1,54 +1,26 @@
-# LLM Overview — poytz
-*Updated: 2026-05-10 07:35 UTC | Tier: standard | Auto-updated: daily cron*
+# LLM-OVERVIEW — poytz
+> Current compressed briefing. Updated 2026-09-27. Agent behavior is defined in `AGENTS.md`. This derived file is not an independent authority.
 
-## What This Is
-**Personal cloud infrastructure on Cloudflare Workers.** Write once, run forever, $0/month.
+## What this repo is
+Archived personal cloud edge infrastructure and URL redirector built on Cloudflare Workers (package name: `khamel-redirector`). Originally designed to route external domain traffic (e.g., `khamel.com/*`) to homelab services exposed via Tailscale Funnel (`https://homelab.deer-panga.ts.net`) using HTTP 307 redirects. As established by commit `830079b` and top-level `ARCHIVED.md`, this project has been archived and superseded by `khamel-tunnel` (Cloudflare Tunnel).
 
-## Current State
-*Status: 🟢 active from local git history*
+## Machine & Host Ownership
+There is no multi-host information available; `homelab.yaml` records `runtime.production.host: unknown` (managed_by: unknown, unit: poytz), with edge execution targeting Cloudflare Workers.
 
-**Active work:**
-- a8503e0 chore: bootstrap LLM-OVERVIEW files 2026-05-10
-- 223fba2 fix: remove duplicate header rows from session index
-- bbd6076 docs: Add Poytz API troubleshooting fix
-- 5627e03 fix: redirect OAuth callback to root instead of admin
-- 1092bed fix: handle legacy routes for / root redirect
-- 72d1d4e fix: correct handleRootProxy URL handling
+## What is actually built
+- **Edge Worker Handler (`src/index.js`)**: Implements an `export default { async fetch(request, env) }` request dispatcher. Static and root routing directs `/` to `handleRootProxy(request, env)` to serve the Homepage dashboard behind authentication.
+- **Redirection Engine**: Maps incoming requests to `FUNNEL_BASE` (`https://homelab.deer-panga.ts.net`) using 307 redirects to preserve POST request bodies and URL query parameters.
+- **Authentication & Access Control**: Enforces identity matching against `AUTHORIZED_EMAIL = 'zoheri@gmail.com'` and `USERNAME = 'khamel'`, handling OAuth redirects directly back to root.
+- **KV Storage Services**: Utilizes Cloudflare Workers KV for route management, paste/text sharing, cross-device clipboard sync, and webhook payload queuing, optimized to minimize write operations within free-tier constraints.
+- **APIs & Management**: Contains endpoints for dynamic route management, Home Assistant triggers (`Home API`), an admin UI, and cron tasks for health monitoring and periodic cleanup.
+- **Build & Packaging**: Managed via `package.json` (`khamel-redirector` v1.0.0) and `wrangler.toml` using `wrangler ^3.0.0` for deployment and execution.
+- **Project Contract**: Registered via `homelab.yaml` (schema `homelab.project/v1`, service kind, development lifecycle, standby monitoring, and `homelab-api:/observations` event sink).
 
-**Known issues:**
-- No known issue found in recent commit subjects or local TODO/BLOCKERS docs.
-
-**Recent changes (7 days):**
-- `a8503e0 chore: bootstrap LLM-OVERVIEW files 2026-05-10`
-- `830079b Archive — replaced by khamel-tunnel Cloudflare Tunnel`
-
-## Architecture
-- Stack marker: Node/JavaScript
-- Top-level entry: `ARCHIVED.md`
-- Top-level entry: `docs/`
-- Top-level entry: `LLM-OVERVIEW.md`
-- Top-level entry: `OPERATIONS.md`
-- Top-level entry: `package-lock.json`
-- Top-level entry: `package.json`
-- Top-level entry: `README.md`
-- Top-level entry: `src/`
-
-## Key Commands
-- `npm run deploy  # wrangler deploy`
-- `npm run dev  # wrangler dev`
-- `npm run tail  # wrangler tail`
-- `git status --short`
-- `git log --oneline -5`
-
-## Dependencies
-- **Runs on:** Not declared in local repo evidence.
-- **Calls out to:** See repo docs and config files.
-- **Called by:** Not declared in local repo evidence.
-- **Env vars required:** No `.env.example` keys found.
-
-## Critical Rules
-- Preserve repo-local instructions in `AGENTS.md`, `CLAUDE.md`, or README when present.
-- Do not infer behavior from the repository name alone; verify against local docs and source.
-
-## Gotchas
-- Generated from local evidence only: git history, top-level structure, README/CLAUDE/AGENTS/docs, and env examples.
+## Canonical entry points
+- `src/index.js`: Primary Cloudflare Worker script containing request router and core logic.
+- `wrangler.toml`: Worker configuration file for Cloudflare environment, KV bindings, and deployment parameters.
+- `package.json`: Project manifest defining Wrangler scripts (`deploy`, `dev`, `tail`).
+- `homelab.yaml`: Homelab project contract specifying runtime, observability, and lifecycle metadata.
+- `ARCHIVED.md`: Archive notice detailing the transition to `khamel-tunnel`.
+- `README.md`: Project documentation explaining architectural trade-offs and routing flow.
+- `OPERATIONS.md`: Runbooks and operational procedures.
